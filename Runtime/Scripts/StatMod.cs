@@ -1,11 +1,10 @@
 using HHG.Common.Runtime;
-using System;
 using UnityEngine;
 
 namespace HHG.Stats.Runtime
 {
-    [Serializable]
-    public class StatMod : IComparable<StatMod>, ICloneable<StatMod>
+    [System.Serializable]
+    public class StatMod : System.IComparable<StatMod>, ICloneable<StatMod>
     {
         private const int defaultSortOrder = -1;
 

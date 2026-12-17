@@ -1,12 +1,11 @@
 ﻿using HHG.Common.Runtime;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 namespace HHG.Stats.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class Stat : ICloneable<Stat>, ISerializationCallbackReceiver
     {
         public float Value
@@ -45,7 +44,7 @@ namespace HHG.Stats.Runtime
         public IReadOnlyList<StatMod> Mods => mods;
         public IReadOnlyDictionary<StatMod, float> Contributions => contributions;
 
-        public event Action<float> Updated;
+        public event System.Action<float> Updated;
 
         [SerializeField] private float baseValue;
 
@@ -139,7 +138,7 @@ namespace HHG.Stats.Runtime
         // For example, to get value from just buffs/debuffs: 62 (↑20)
         // Contributions is an optional param for external invocations
         // We don't want to overwrite the actual contributions dictionary
-        public float CalculateValue(Func<StatMod, bool> filter = null, IDictionary<StatMod, float> contributions = null)
+        public float CalculateValue(System.Func<StatMod, bool> filter = null, IDictionary<StatMod, float> contributions = null)
         {
             float before;
             float value = baseValue;
